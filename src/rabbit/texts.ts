@@ -12,7 +12,7 @@ export const LANGS: { id: Lang; name: string; href: string }[] = [
 export interface Island {
   aria: string;
   tabs: { music: string; weather: string; agenda: string; timer: string };
-  song: string; artist: string; lyrics: [string, string, string];
+  song: string; artist: string; lyrics: string[];
   sky: string; range: string; days: [string, string, number][];
   soon: string; event: string; when: string; join: string;
   focus: string; round: string;
@@ -103,7 +103,7 @@ export const TEXTS: Record<Lang, Texts> = {
     island: {
       aria: "A ilha do Nenu no topo da tela",
       tabs: { music: "Música", weather: "Clima", agenda: "Agenda", timer: "Timer" },
-      song: "Janela Aberta", artist: "Lua Baixa", lyrics: ["e o rádio toca só pra nós", "deixa a janela aberta", "que a noite chega sem pedir"],
+      song: "Janela Aberta", artist: "Lua Baixa", lyrics: ["a rua dorme lá embaixo", "e o rádio toca só pra nós", "deixa a janela aberta", "que a noite chega sem pedir", "a lua vem sentar mais perto", "só pra escutar a gente rir"],
       sky: "Céu limpo", range: "Máx. 28°, sem chuva", days: [["Sex", "☀️", 28], ["Sáb", "⛅", 25], ["Dom", "🌧️", 21]],
       soon: "Em 5 minutos", event: "Reunião do projeto", when: "14:30 às 15:15", join: "Entrar",
       focus: "Hora de focar", round: "Pomodoro 2 de 4",
@@ -190,7 +190,7 @@ export const TEXTS: Record<Lang, Texts> = {
     island: {
       aria: "The Nenu island at the top of the screen",
       tabs: { music: "Music", weather: "Weather", agenda: "Calendar", timer: "Timer" },
-      song: "Open Window", artist: "Low Moon", lyrics: ["and the radio plays just for us", "leave the window open", "the night comes without asking"],
+      song: "Open Window", artist: "Low Moon", lyrics: ["the street is sleeping down below", "and the radio plays just for us", "leave the window open", "the night comes without asking", "the moon pulls up a little closer", "just to hear us laughing"],
       sky: "Clear sky", range: "High 28°, no rain", days: [["Fri", "☀️", 28], ["Sat", "⛅", 25], ["Sun", "🌧️", 21]],
       soon: "In 5 minutes", event: "Project meeting", when: "2:30 to 3:15 pm", join: "Join",
       focus: "Time to focus", round: "Pomodoro 2 of 4",
@@ -277,7 +277,7 @@ export const TEXTS: Record<Lang, Texts> = {
     island: {
       aria: "La isla de Nenu en la parte superior de la pantalla",
       tabs: { music: "Música", weather: "Clima", agenda: "Agenda", timer: "Timer" },
-      song: "Ventana Abierta", artist: "Luna Baja", lyrics: ["y la radio suena para nosotros", "deja la ventana abierta", "que la noche llega sin pedir"],
+      song: "Ventana Abierta", artist: "Luna Baja", lyrics: ["la calle duerme allá abajo", "y la radio suena para nosotros", "deja la ventana abierta", "que la noche llega sin pedir", "la luna viene a sentarse cerca", "solo para oírnos reír"],
       sky: "Cielo despejado", range: "Máx. 28°, sin lluvia", days: [["Vie", "☀️", 28], ["Sáb", "⛅", 25], ["Dom", "🌧️", 21]],
       soon: "En 5 minutos", event: "Reunión del proyecto", when: "14:30 a 15:15", join: "Entrar",
       focus: "Hora de concentrarse", round: "Pomodoro 2 de 4",

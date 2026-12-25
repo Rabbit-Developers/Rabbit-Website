@@ -1,5 +1,6 @@
 /* Seções abaixo do mascote. */
-:root { --pelo: #e7e6df; --tinta: #0e0e0c; --noite: #0b1c19; --broto: #d5f0c4; }
+:root {
+ --pelo: #e7e6df; --tinta: #0e0e0c; --noite: #0b1c19; --broto: #d5f0c4; }
 html { scroll-behavior: smooth; }
 body { background: var(--pelo); color: var(--tinta); font: 400 18px/1.6 Geist, system-ui, sans-serif; overflow-x: hidden; }
 .topo { height: 100svh; min-height: 640px; }
@@ -17,13 +18,28 @@ main { background: #d6d4d0; }
 .ilha-in { position: absolute; inset: 0; display: flex; align-items: center; gap: 18px; padding: 0 26px; }
 .ilha b { display: block; font-weight: 500; font-size: 17px; }
 .ilha span { color: #a1a1aa; }
-.capa { flex: none; width: 78px; height: 78px; border-radius: 16px; background: radial-gradient(circle at 68% 30%, #ffe9b0 0 13%, transparent 14%), linear-gradient(160deg, #3b3f9c, #7d5fc4 55%, #e58fb1); }
-.faixa { flex: none; width: 132px; }
-.barra { height: 4px; margin-top: 11px; border-radius: 4px; background: #2c2c30; overflow: hidden; }
-.barra i { display: block; height: 100%; width: 100%; border-radius: 4px; background: #fff; transform-origin: left; }
-.letra { flex: 1; min-width: 0; color: #71717a; line-height: 1.7; }
-.ilha .letra span { display: block; color: #71717a; }
-.letra strong { display: block; color: #fff; font-weight: 500; font-size: 17px; }
+.capa { flex: none; width: 78px; height: 78px; border-radius: 16px; }
+.lua { animation: lua 9s ease-in-out infinite alternate; }
+.estrelas { animation: pisca 2.4s ease-in-out infinite alternate; }
+.morro { animation: morro 9s ease-in-out infinite alternate; }
+.morro.perto { animation-duration: 7s; animation-direction: alternate-reverse; }
+.faixa { flex: none; width: 136px; }
+.artista { display: flex; align-items: center; justify-content: space-between; }
+.eq { width: 20px; height: 13px; }
+.eq path { stroke: #a58be8; stroke-width: 3; transform-origin: bottom; animation: eq .9s ease-in-out infinite alternate; }
+.eq path:nth-child(2) { animation-duration: .62s; }
+.eq path:nth-child(3) { animation-duration: 1.1s; animation-delay: -.4s; }
+.eq path:nth-child(4) { animation-duration: .74s; animation-delay: -.2s; }
+.barra { display: block; width: 100%; height: 4px; margin-top: 11px; border-radius: 4px; }
+.tocado { transition: transform linear; }
+.letra { --verso: 29px; --meio: 1; flex: 1; min-width: 0; height: calc(var(--verso) * 3); overflow: hidden; mask-image: linear-gradient(transparent, #000 28%, #000 72%, transparent); }
+.letra > div { transition: transform .75s cubic-bezier(.3, 1.15, .4, 1); }
+.nenu .letra p { display: flex; align-items: center; height: var(--verso); margin: 0; max-width: none; font-size: 17px; line-height: 1.3; color: #8b8b94; transform: scale(.88); transform-origin: left; transition: transform .6s cubic-bezier(.3, 1.15, .4, 1), color .5s; }
+.nenu .letra p[data-on] { color: #fff; font-weight: 500; transform: none; }
+@keyframes lua { from { transform: translate(-6px, 9px); } to { transform: translate(5px, -3px); } }
+@keyframes pisca { from { opacity: .35; } }
+@keyframes morro { from { transform: translateX(-5px); } to { transform: translateX(5px); } }
+@keyframes eq { from { transform: scaleY(.22); } }
 .graus { font: 500 46px/1 Funnel, sans-serif; }
 .dias { margin-left: auto; display: flex; gap: 20px; text-align: center; }
 .dias em { display: block; font-style: normal; font-size: 21px; line-height: 1.5; }
@@ -51,12 +67,12 @@ main { background: #d6d4d0; }
   .ilha-in { padding: 0 18px; gap: 14px; }
   .capa { width: 62px; height: 62px; }
   .dias span { font-size: 13px; }
-  .ilha .letra span { display: none; }
+  .letra { --verso: 64px; --meio: 0; height: var(--verso); mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent); }
   .faixa { width: 106px; }
-  .letra strong { font-size: 16px; line-height: 1.35; }
+  .nenu .letra p { font-size: 15.5px; }
   .dias { gap: 12px; }
 }
-@media (prefers-reduced-motion: reduce) { .lago canvas, .onda { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .lago canvas, .onda, .capa *, .eq path { animation: none; } }
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,88px);align-items:center}
 .sobre{background:var(--pelo);padding:clamp(80px,11vw,150px) 0}
 .sobre .duo{align-items:start;grid-template-columns:5fr 7fr}

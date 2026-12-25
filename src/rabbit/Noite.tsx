@@ -9,25 +9,76 @@ const TABS: Tab[] = ["music", "weather", "agenda", "timer"];
 const SIZE: Record<Tab, [number, number]> = { music: [560, 128], weather: [500, 116], agenda: [480, 108], timer: [410, 108] };
 const SPRING = { type: "spring" as const, bounce: 0.22, duration: 0.7 };
 
-function Content({ tab, i }: { tab: Tab; i: Island }) {
-  if (tab === "music")
-    return (
-      <>
-        <div className="capa" />
-        <div className="faixa">
-          <b>{i.song}</b>
+/** Tempo de cada verso; a ilha fica na música até a letra quase acabar. */
+const VERSE = 2300;
+const STAY: Record<Tab, number> = { music: VERSE * 4.6, weather: 4200, agenda: 4200, timer: 4200 };
+
+/** A música tocando: a letra rola verso a verso, a barra anda e a capa se mexe. */
+function Music({ i }: { i: Island }) {
+  const calm = useReducedMotion();
+  const [verse, setVerse] = useState(1);
+  useEffect(() => {
+    if (calm) return;
+    const id = setInterval(() => setVerse((v) => (v + 1) % i.lyrics.length), VERSE);
+    return () => clearInterval(id);
+  }, [calm, i.lyrics.length]);
+  return (
+    <>
+      {/* tudo em SVG: o modo escuro forçado do navegador inverteria fundos feitos em CSS */}
+      <svg className="capa" viewBox="0 0 78 78">
+        <defs>
+          <linearGradient id="ceu" x2=".2" y2="1">
+            <stop stopColor="#2f348c" />
+            <stop offset=".52" stopColor="#7d5fc4" />
+            <stop offset="1" stopColor="#ea94b2" />
+          </linearGradient>
+        </defs>
+        <path fill="url(#ceu)" d="M0 0h78v78H0z" />
+        <path className="estrelas" stroke="#fff" strokeWidth="2" strokeLinecap="round" d="M14 16h0M30 27h0M38 9h0M70 34h0" />
+        <g className="lua">
+          {[19, 16, 13].map((r) => (
+            <circle key={r} cx="55" cy="24" r={r} fill="#ffe9b0" opacity=".13" />
+          ))}
+          <circle cx="55" cy="24" r="10" fill="#ffe9b0" />
+        </g>
+        <ellipse className="morro" cx="20" cy="80" rx="43" ry="24" fill="#4a3a8f" />
+        <ellipse className="morro perto" cx="63" cy="87" rx="43" ry="24" fill="#2c2466" />
+      </svg>
+      <div className="faixa">
+        <b>{i.song}</b>
+        <div className="artista">
           <span>{i.artist}</span>
-          <div className="barra">
-            <motion.i initial={{ scaleX: 0.35 }} animate={{ scaleX: 0.6 }} transition={{ duration: 12, ease: "linear" }} />
-          </div>
+          <svg className="eq" viewBox="0 0 20 13">
+            {[1.5, 7, 12.5, 18].map((x) => (
+              <path key={x} d={`M${x} 13V0`} />
+            ))}
+          </svg>
         </div>
-        <div className="letra">
-          <span>{i.lyrics[0]}</span>
-          <strong>{i.lyrics[1]}</strong>
-          <span>{i.lyrics[2]}</span>
+        <svg className="barra" viewBox="0 0 100 4" preserveAspectRatio="none">
+          <path fill="#2c2c30" d="M0 0h100v4H0z" />
+          <path
+            className="tocado"
+            fill="#fff"
+            d="M0 0h100v4H0z"
+            style={{ transform: `scaleX(${(verse + 1) / i.lyrics.length})`, transitionDuration: verse && !calm ? `${VERSE}ms` : "0.4s" }}
+          />
+        </svg>
+      </div>
+      <div className="letra">
+        <div style={{ transform: `translateY(calc(var(--verso) * (var(--meio) - ${verse})))` }}>
+          {i.lyrics.map((line, n) => (
+            <p key={line} data-on={n === verse || undefined}>
+              {line}
+            </p>
+          ))}
         </div>
-      </>
-    );
+      </div>
+    </>
+  );
+}
+
+function Content({ tab, i }: { tab: Tab; i: Island }) {
+  if (tab === "music") return <Music i={i} />;
   if (tab === "weather")
     return (
       <>
@@ -84,7 +135,7 @@ export default function Noite({ t }: { t: Texts }) {
   const calm = useReducedMotion();
   useEffect(() => {
     if (!auto || !seen || calm) return;
-    const id = setTimeout(() => setTab(TABS[(TABS.indexOf(tab) + 1) % TABS.length]), 4200);
+    const id = setTimeout(() => setTab(TABS[(TABS.indexOf(tab) + 1) % TABS.length]), STAY[tab]);
     return () => clearTimeout(id);
   }, [auto, seen, calm, tab]);
 
