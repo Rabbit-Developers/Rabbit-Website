@@ -1,0 +1,445 @@
+.er {
+  --wall: #e9e8e4;
+  --floor: #dbd9d4;
+  --ink: #0e0e0c;
+  --mid: #55524c;
+  --rule: rgba(0, 0, 0, 0.14);
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--wall) 0%, var(--wall) 58%, var(--floor) 100%);
+  color: var(--ink);
+  font-family: var(--font-geist), system-ui, sans-serif;
+}
+
+/* The wordmark, set across the whole frame, behind the mascot. Words are stacked layers. */
+.er-word {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  margin: 0;
+  font-family: var(--font-funnel), sans-serif;
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+}
+.er-layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  translate: 0 -58%;
+  display: flex;
+  justify-content: center;
+  padding-right: 0.04em;
+}
+.er-clip {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  padding: 0.02em 0.01em 0.04em;
+}
+.er-clip > span {
+  display: block;
+  will-change: transform;
+}
+.er-clip[data-space] {
+  width: 0.22em;
+}
+
+/* Print grain over the wall and the type, under the mascot. */
+.er-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27180%27%20height=%27180%27><filter%20id=%27n%27><feTurbulence%20type=%27fractalNoise%27%20baseFrequency=%270.9%27%20numOctaves=%272%27%20stitchTiles=%27stitch%27/><feColorMatrix%20values=%270%200%200%200%200.5%20%200%200%200%200%200.5%20%200%200%200%200%200.5%20%200%200%200%200.55%200%27/></filter><rect%20width=%27100%%27%20height=%27100%%27%20filter=%27url%28%23n%29%27/></svg>");
+}
+
+.er-stage,
+.er-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.er-stage {
+  z-index: 2;
+}
+
+.er-nav,
+.er-label,
+.er-call,
+.er-pitch {
+  position: absolute;
+  z-index: 3;
+}
+
+/* Nav: small and quiet, so the wordmark carries the frame. */
+.er-nav {
+  top: 0;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 26px 40px;
+}
+.er-nav nav {
+  display: flex;
+  gap: 30px;
+}
+.er-nav-end {
+  justify-self: end;
+}
+.er-nav a {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  border-radius: 4px;
+}
+.er-nav nav a {
+  opacity: 0.72;
+  transition: opacity 0.2s;
+}
+.er-nav nav a:hover {
+  opacity: 1;
+}
+.er-mark {
+  width: 66px;
+  height: auto;
+  fill: var(--ink);
+}
+.er-nav nav a[aria-current] {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+/* Bottom left: the label, swapped for the live call. */
+.er-label {
+  left: 40px;
+  bottom: 48px;
+  margin: 0;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.er-label span {
+  display: block;
+}
+
+.er-call {
+  left: 40px;
+  bottom: 40px;
+  width: 372px;
+  padding: 20px 22px 22px;
+  border-radius: 24px;
+  background: rgba(10, 10, 12, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  color: #f3f1ec;
+  box-shadow: 0 50px 90px -40px rgba(0, 0, 0, 0.6);
+}
+
+.er-ch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.er-status {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.er-status > span:last-child {
+  display: inline-block;
+}
+.er-pulse {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 8px;
+  height: 8px;
+}
+.er-pulse i,
+.er-pulse b {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+.er-pulse i {
+  background: currentColor;
+}
+.er-demo {
+  font-size: 12px;
+  color: rgba(243, 241, 236, 0.55);
+}
+
+.er-who {
+  margin-top: 14px;
+}
+.er-who p {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.er-who span {
+  font-size: 13px;
+  color: rgba(243, 241, 236, 0.5);
+}
+
+.er-track {
+  height: 2px;
+  margin-top: 16px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1);
+}
+.er-track i {
+  display: block;
+  height: 100%;
+  transform-origin: left center;
+}
+
+.er-wave {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+}
+.er-wave i {
+  width: 2px;
+  height: 26px;
+  border-radius: 2px;
+  transform-origin: center;
+}
+
+.er-cap {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 12px;
+  height: 150px;
+  margin: 18px 0 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 36px);
+  mask-image: linear-gradient(180deg, transparent 0, #000 36px);
+}
+.er-cap li {
+  flex: none;
+  transform-origin: left bottom;
+  font-size: 16px;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+}
+.er-cap li span {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(243, 241, 236, 0.45);
+}
+.er-cap li[data-who="note"] {
+  font-size: 13px;
+  color: rgba(243, 241, 236, 0.55);
+}
+.er-typing span {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 10px;
+}
+.er-typing em {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+}
+.er-typing em i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #f3f1ec;
+}
+
+.er-result {
+  overflow: hidden;
+}
+.er-result-in {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.er-check {
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+.er-check svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.er-result-in strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+}
+.er-result-in div span {
+  font-size: 12.5px;
+  color: rgba(243, 241, 236, 0.5);
+}
+.er-new {
+  width: 100%;
+  height: 40px;
+  margin-top: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #f3f1ec;
+  cursor: pointer;
+  transition: background-color 0.25s, color 0.25s;
+}
+.er-new:hover {
+  background: #f3f1ec;
+  color: #0e0e10;
+}
+
+/* Bottom right: the line and the command bar. */
+.er-pitch {
+  right: 40px;
+  bottom: 40px;
+  width: 400px;
+}
+.er-pitch h2 {
+  margin: 0;
+  font-family: var(--font-funnel), sans-serif;
+  font-weight: 500;
+  font-size: 56px;
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+}
+.er-try {
+  margin: 18px 0 0;
+  font-size: 15px;
+  color: var(--mid);
+}
+.er-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.er-chips button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.er-chips button:hover:not(:disabled) {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.er-chips button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.er a:focus-visible,
+.er button:focus-visible,
+.er input:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.er-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .er-nav {
+    padding: 18px 16px;
+  }
+  .er-nav nav:first-child {
+    display: none;
+  }
+  .er-nav nav {
+    gap: 4px;
+  }
+  .er-nav nav a {
+    padding: 10px 9px;
+  }
+  .er-nav {
+    grid-template-columns: auto 1fr;
+  }
+  .er-layer {
+    top: 36%;
+  }
+  .er[data-call="true"] .er-pitch {
+    opacity: 0 !important;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .er-label {
+    display: none;
+  }
+  .er-call {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    width: auto;
+  }
+  .er-pitch {
+    left: 16px;
+    right: 16px;
+    bottom: 20px;
+    width: auto;
+  }
+  .er-pitch h2 {
+    font-size: 40px;
+  }
+}

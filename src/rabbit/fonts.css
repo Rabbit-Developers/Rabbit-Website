@@ -1,0 +1,47 @@
+@font-face {
+  font-family: "Funnel";
+  src: url("/fonts/funnel-display-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Funnel";
+  src: url("/fonts/funnel-display-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Funnel";
+  src: url("/fonts/funnel-display-800.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+.font-funnel-local { font-family: "Funnel"; }
+
+.font-funnel-local-variable { --font-funnel: "Funnel"; }
+
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/geist-sans-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/geist-sans-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+.font-geist-local { font-family: "Geist"; }
+
+.font-geist-local-variable { --font-geist: "Geist"; }

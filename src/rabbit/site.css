@@ -1,0 +1,73 @@
+/* Seções abaixo do mascote. */
+:root { --pelo: #e7e6df; --tinta: #0e0e0c; --noite: #0b1c19; --broto: #d5f0c4; }
+html { scroll-behavior: smooth; }
+body { background: var(--pelo); color: var(--tinta); font: 400 18px/1.6 Geist, system-ui, sans-serif; overflow-x: hidden; }
+.topo { height: 100svh; min-height: 640px; }
+/* mesma cor do chão do mascote, para o gramado começar sem emenda */
+main { background: #d6d4d0; }
+.wrap { width: min(1080px, 100% - 48px); margin-inline: auto; }
+.nenu h2, .sobre h2, .contato h2 { font-family: Funnel, sans-serif; font-weight: 800; font-size: clamp(36px, 5vw, 64px); line-height: 1; letter-spacing: -.012em; text-wrap: balance; }
+.wrap :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+/* A seção do Nenu é a tela do PC à noite: a ilha sai do topo e o personagem descansa no lago. */
+.nenu { position: relative; overflow: hidden; margin-top: 56px; border-radius: 44px 44px 0 0; color: #eef5ef; background: var(--noite); padding-bottom: clamp(56px, 7vw, 100px); }
+.nenu .duo { align-items: center; min-height: 560px; padding-top: 24px; }
+.nenu p { margin: 22px 0 0; max-width: 30em; color: #b9cdc2; }
+.ilha { position: relative; z-index: 2; margin: 0 auto; max-width: calc(100vw - 32px); overflow: hidden; background: #000; color: #fff;
+  border-radius: 0 0 32px 32px; box-shadow: 0 18px 50px -12px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .07); font-size: 15px; line-height: 1.35; }
+.ilha-in { position: absolute; inset: 0; display: flex; align-items: center; gap: 18px; padding: 0 26px; }
+.ilha b { display: block; font-weight: 500; font-size: 17px; }
+.ilha span { color: #a1a1aa; }
+.capa { flex: none; width: 78px; height: 78px; border-radius: 16px; background: radial-gradient(circle at 68% 30%, #ffe9b0 0 13%, transparent 14%), linear-gradient(160deg, #3b3f9c, #7d5fc4 55%, #e58fb1); }
+.faixa { flex: none; width: 132px; }
+.barra { height: 4px; margin-top: 11px; border-radius: 4px; background: #2c2c30; overflow: hidden; }
+.barra i { display: block; height: 100%; width: 100%; border-radius: 4px; background: #fff; transform-origin: left; }
+.letra { flex: 1; min-width: 0; color: #71717a; line-height: 1.7; }
+.ilha .letra span { display: block; color: #71717a; }
+.letra strong { display: block; color: #fff; font-weight: 500; font-size: 17px; }
+.graus { font: 500 46px/1 Funnel, sans-serif; }
+.dias { margin-left: auto; display: flex; gap: 20px; text-align: center; }
+.dias em { display: block; font-style: normal; font-size: 21px; line-height: 1.5; }
+.fio { flex: none; width: 5px; height: 58px; border-radius: 5px; background: #30d158; }
+.entrar { margin-left: auto; padding: 9px 20px; border-radius: 20px; background: #30d158; color: #04210e !important; font-weight: 500; }
+.anel { flex: none; width: 66px; transform: rotate(-90deg); fill: none; stroke-width: 5; stroke-linecap: round; }
+.conta { margin-left: auto; font: 500 40px/1 Funnel, sans-serif; font-variant-numeric: tabular-nums; }
+.abas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
+.abas button { min-height: 44px; padding: 0 19px; border: 1px solid #355449; border-radius: 22px; background: none; color: #d5e5dc; font: inherit; font-size: 16px; cursor: pointer; transition: background-color .2s, color .2s; }
+.abas button:hover { background: #17352c; }
+.abas button[aria-pressed="true"] { background: #d5f0c4; border-color: #d5f0c4; color: #0b2a1d; }
+.conhecer { display: inline-block; margin-top: 34px; font-weight: 500; font-size: 20px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .35em; text-decoration-color: #30d158; }
+.conhecer:hover { color: var(--broto); }
+.nenu small { display: block; margin-top: 12px; font-size: 15px; color: #93aa9e; }
+.lago { position: relative; justify-self: center; width: min(520px, 100%); aspect-ratio: 1; }
+/* mais alto que a caixa, para o pulo não ser cortado */
+.lago canvas { position: absolute; left: 0; bottom: 0; width: 100%; height: 125%; animation: boia 6s ease-in-out infinite; }
+.onda { position: absolute; left: -6%; right: -6%; top: 57%; height: 36%; border: 1.5px solid #4fbf86; border-radius: 50%; opacity: 0; animation: onda 6s ease-out infinite; }
+.onda + .onda { animation-delay: 3s; }
+@keyframes boia { 50% { transform: translateY(-8px) rotate(-.7deg); } }
+@keyframes onda { 0% { transform: scale(.72); opacity: 0; } 18% { opacity: .5; } 100% { transform: scale(1.22); opacity: 0; } }
+@media (max-width: 760px) {
+  .nenu { border-radius: 16px 16px 0 0; }
+  .nenu .duo { padding-top: 48px; gap: 12px; }
+  .ilha-in { padding: 0 18px; gap: 14px; }
+  .capa { width: 62px; height: 62px; }
+  .dias span { font-size: 13px; }
+  .ilha .letra span { display: none; }
+  .faixa { width: 106px; }
+  .letra strong { font-size: 16px; line-height: 1.35; }
+  .dias { gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .lago canvas, .onda { animation: none; } }
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,88px);align-items:center}
+.sobre{background:var(--pelo);padding:clamp(80px,11vw,150px) 0}
+.sobre .duo{align-items:start;grid-template-columns:5fr 7fr}
+.sobre p+p{margin-top:1.1em}
+.sobre p:first-child{font-size:clamp(21px,2.3vw,27px);line-height:1.42;font-weight:500;letter-spacing:-.01em}
+.contato{background:var(--tinta);color:var(--pelo);padding:clamp(70px,9vw,120px) 0 36px}
+.contato p{margin:18px 0 30px}
+.email{display:inline-block;font-weight:500;font-size:clamp(17px,1.7vw,22px);text-decoration-thickness:1.5px;text-underline-offset:.22em;overflow-wrap:anywhere}
+.email:hover{color:var(--broto)}
+.pe{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:clamp(70px,9vw,120px);font-size:16px}
+.pe svg{fill:var(--pelo);width:92px;height:auto;margin-right:auto}
+.pe a{padding:8px 0;text-decoration:none}.pe a:hover{text-decoration:underline;text-underline-offset:.3em}
+@media(max-width:760px){.duo,.sobre .duo{grid-template-columns:1fr}.pe svg{flex-basis:100%;margin:0;max-width:92px}}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
